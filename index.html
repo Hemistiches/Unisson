@@ -366,7 +366,6 @@ h1,h2,h3,h4{margin:0;font-weight:300;line-height:1.1;letter-spacing:-0.01em;text
 @media (max-width:520px){.parcours li{grid-template-columns:minmax(0,1fr)}.parcours .pr{text-align:left}}
 .print-only{display:none}
 @media print{
-  @page{margin:16mm 14mm}
   :root{background:#fff}
   body{background:#fff;color:#000;font-size:11pt}
   body::before,.skip,.top,.drawer,.contact,.hero,.cesure-s,.fonction-s,.formules-s,.delegue-s,.conviction,.cadre-s,#test .sec-head,.no-print,.dnav,.contactbox button,.contactbox a{display:none!important}
@@ -592,6 +591,60 @@ h1,h2,.hero .slogan,.drawer nav a,.axes .num{font-weight:200}
   .halves > :first-child{padding-right:clamp(20px,3vw,32px)}
   .halves > :last-child{padding-left:clamp(20px,3vw,32px)}
 }
+/* Rapport A4 : les compteurs de marge sont facultatifs selon le navigateur. */
+@media print{
+  @page{
+    size:A4 portrait;
+    margin:16mm 14mm;
+    @bottom-left{content:"Hémistiches   /   Unisson";font:9pt sans-serif;color:#555}
+    @bottom-right{content:counter(page) "  /  " counter(pages);font:9pt sans-serif;color:#555}
+  }
+  #test .diagbox{margin:0;padding:0;width:100%;max-width:none;line-height:1.47;font-size:11.5pt;font-variant-ligatures:none}
+  #test .diagbox p{max-width:none;orphans:3;widows:3}
+  #test .print-head{align-items:center;margin:0 0 7pt;padding-bottom:8pt;border-bottom:1pt solid #141414;font-size:10pt}
+  #test .ph-logo{gap:0}
+  #test .ph-logo img{height:15pt}
+  #test .ph-logo i{margin:0 10pt;height:15pt;border-color:#aaa}
+  #test .ph-logo span{font-size:13pt;font-weight:600}
+  #test .print-card{width:100%;border:0;border-bottom:.6pt solid #aaa;padding:3pt 0 9pt;margin:0 0 13pt;line-height:1.32}
+  #test .print-card .nm{font-size:12pt;font-weight:600}
+  #test .print-card .co,#test .print-card .rl{font-size:10pt;line-height:1.47}
+  #test .print-card .co{padding-left:12pt;white-space:nowrap}
+  #test .print-card.end{border-top:1pt solid #222;border-bottom:0;margin:13pt 0 0;padding:9pt 0 0}
+  #test .report-head{break-inside:avoid;padding:0 0 12pt}
+  #test .report-head h3{font-size:21pt;line-height:1.15;margin:3pt 0 0;font-weight:500;max-width:none}
+  #test .report-head .price{font-size:12pt;margin-top:5pt}
+  #test .report-head .meta{font-size:10pt;margin-top:12pt!important}
+  #test .levels{display:table;table-layout:fixed;width:100%;max-width:none;margin-top:8pt}
+  #test .lv{display:table-cell;vertical-align:top;padding-right:14pt}
+  #test .lv:last-child{padding-right:0}
+  #test .lv b,#test .lv p{font-size:10pt;line-height:1.4}
+  #test .lv span{font-size:15pt;font-weight:500}
+  #test .lv p,#test .meter{margin-top:8pt}
+  #test .meter i{height:3pt}
+  #test .rsec.proposal{page-break-before:always;break-before:page;margin-top:0}
+  #test .rsec{margin-top:18pt}
+  #test .rsec h4{font-size:16pt;font-weight:600;margin:0;line-height:1.25}
+  #test .rsec h4,#test .rsec h4+.compl,#test .parcours li>b,#test .parcours .pr,#test .personal h5{page-break-after:avoid;break-after:avoid}
+  #test .prio,#test .dates,#test .parcours{display:block;margin:6pt 0 0;padding:0;border:0}
+  #test .prio li,#test .dates li,#test .parcours li{display:block;padding:10pt 0;border:0;border-top:.5pt solid #aaa}
+  #test .prio li,#test .dates li,#test .budget,#test .print-card,#test .notice,#test .sources,#test .reco-warn{page-break-inside:avoid;break-inside:avoid}
+  #test .parcours li{break-inside:auto}
+  #test .prio b,#test .dates b,#test .parcours li>b{display:block;font-size:12pt;font-weight:600}
+  #test .prio .kind{font-size:9.5pt;letter-spacing:.04em}
+  #test .parcours .pr{display:block;font-size:12pt;color:#111;font-weight:600;margin:2pt 0 4pt}
+  #test .diagbox .compl,#test .diagbox li p,#test .reco-warn{font-size:11.5pt;line-height:1.47;margin-top:8pt}
+  #test .diagbox li .hyp{font-size:10.75pt;color:#444}
+  #test .budget{border:.8pt solid #333;margin-top:16pt;padding:13pt 15pt}
+  #test .budget h5{font-size:12pt;font-weight:600}
+  #test .budget dl{display:block;margin-top:5pt}
+  #test .budget dt,#test .budget dd{font-size:11.5pt}
+  #test .budget dd{font-weight:600;padding-left:9pt;white-space:normal;text-align:right}
+  #test .budget p,#test .notice,#test .sources{font-size:10pt;line-height:1.35;color:#444;margin-top:7pt}
+  #test .diagbox .online-anchor{display:none!important}
+  #test .diagbox .paper-anchor{display:inline!important;text-decoration:underline;text-underline-offset:2pt}
+}
+.paper-anchor{display:none}
 </style>
 </head>
 <body>
@@ -1445,7 +1498,7 @@ function report(){
     html += '<li class="'+(v[2]||'gap')+'"><span class="kind">'+esc(kind)+'</span><b>'+esc(v[0].replace(/\.$/,""))+'</b><p>'+esc(v[1])+'</p></li>'; });
   html += '</ul></div>';
 
-  html += '<div class="rsec"><h4>Ce que je vous propose</h4><p class="compl">'+esc("Des missions distinctes, chacune à son prix : vous n'engagez que celles dont vous avez besoin.")+'</p><ol class="parcours">'+
+  html += '<div class="rsec proposal"><h4>Ce que je vous propose</h4><p class="compl">'+esc("Des missions distinctes, chacune à son prix : vous n'engagez que celles dont vous avez besoin.")+'</p><ol class="parcours">'+
     P.map(function(p){ return '<li><b><a href="#'+p.a+'">'+esc(p.titre)+'</a></b><span class="pr">'+esc(p.prix)+'</span><p>'+esc(p.pourquoi)+'</p><p class="hyp">'+esc(p.hyp)+'</p></li>'; }).join("")+'</ol>';
   if(answers.profil==="dm" || answers.profil==="deux") html += '<p class="compl">'+esc("La publicité et la conformité de vos dispositifs médicaux relèvent de Concordance.")+' <a class="linkbtn" href="https://concordance.hemistiches.com" target="_blank" rel="noopener">Concordance</a></p>';
   if(r.consultation!=="principale") html += '<p class="compl">'+esc("Si vous préférez commencer par en parler : consultation d'orientation, "+eur(TF.consultation.prix)+" HT, déduite une seule fois si elle prépare directement un forfait engagé dans les trente jours.")+'</p>';
@@ -1477,6 +1530,17 @@ function report(){
     '<div class="dnav" style="justify-content:flex-start"><button type="button" class="linkbtn" id="back">Revoir mes réponses</button><button type="button" class="linkbtn" id="restart">Refaire le test</button></div>';
   html = '<div class="print-only print-head"><span class="ph-logo">'+(LOGO?'<img src="'+LOGO+'" alt="Hémistiches.">':'<b>Hémistiches.</b>')+'<i aria-hidden="true"></i><span>Unisson</span></span><span>'+esc("Résultat établi le "+today)+'</span></div>'+carte('', "Votre interlocuteur")+html+carte(' end', "Pour échanger sur ce résultat");
   box.innerHTML = html;
+  // Le PDF ne contient pas les sections tarifaires de la page.
+  box.querySelectorAll('.rsec:not(.no-print) a[href^="#"]').forEach(function(link){
+    var target = link.getAttribute('href');
+    if(target.length < 2 || !document.getElementById(target.slice(1))) return;
+    var paper = link.cloneNode(true);
+    paper.removeAttribute("id");
+    paper.classList.add("paper-anchor");
+    paper.href = "https://unisson.hemistiches.com/" + target;
+    link.classList.add("online-anchor");
+    link.after(paper);
+  });
   document.getElementById("pdf").onclick = function(){ try{ window.print(); }catch(e){} };
   document.getElementById("restart").onclick = function(){ answers = {}; intro(); toBox(); };
   document.getElementById("back").onclick = function(){ rebuild(); go(questions.length-1); };
