@@ -158,6 +158,7 @@ h1,h2,h3,h4{margin:0;font-weight:300;line-height:1.1;letter-spacing:-0.01em;text
 /* rapport */
 .report-head{background:var(--black);color:var(--on-dark);padding:clamp(24px,4vw,44px)}
 .report-head .label{color:var(--on-dark-mute)}
+@media screen{.report-head .compl{color:var(--on-dark-2)}}
 .report-head h3{font-size:clamp(32px,4.4vw,56px);color:#fff}
 .report-head .price{font-size:clamp(17px,1.5vw,20px);margin-top:16px;color:var(--on-dark-2)}
 .report-head .price small{display:block;color:var(--on-dark-mute);font-size:14px;margin-top:4px}
@@ -1449,7 +1450,7 @@ function plan(r, f){
   if(r.structuration) P.push({titre:r.structuration==="complete"?"Le socle : approfondi":"Le socle : essentiel", prix:"À partir de "+eur(TF.structuration[r.structuration])+" HT au total, diagnostic compris",
     pourquoi: r.sansCollab ? "Vous voulez des outils prêts avant vos premières collaborations." : (r.etat==="a_consolider" ? "Plusieurs pratiques sont à renforcer : des outils communs permettent à vos équipes de qualifier, formaliser et retrouver chaque collaboration." : "Vous souhaitez construire ou actualiser vos outils."),
     hyp:(r.structuration==="complete" ? "Retenue pour le nombre ou la variété de vos collaborations, ou pour former vos équipes : trois modèles, procédure de validation, matrice des responsabilités, formation. " : "Fiche de qualification, deux modèles de conventions, tableau de suivi. ")+"Si vous disposez déjà d'un diagnostic exploitable, il est examiné d'abord et le prix ajusté.", a:r.structuration==="complete"?"offre-complete":"offre-essentielle", prixN:TF.structuration[r.structuration]});
-  r.briques.forEach(function(b){ P.push({titre:BRQ[b][0], prix:eur(TF.briques[b])+" HT", pourquoi:BRQ[b][1],
+  r.briques.forEach(function(b){ P.push({titre:BRQ[b][0], prix:eur(TF.briques[b])+" HT", pourquoi:b==="controle" && f.sans_ecrit ? "Examiner un échantillon de dossiers permettra de repérer les engagements pris sans écrit et de déterminer les suites à donner." : BRQ[b][1],
     hyp: b==="intermediaires" ? "La procédure et les clauses types ; les vérifications sur chaque tiers restent sur devis." : (b==="alerte" ? "La mise en place ; l'exploitation du dispositif et les enquêtes internes sont distinctes. Volet données : Diapason." : (b==="formation" ? "Une demi-journée, une douzaine de participants au plus, support compris." : (b==="groupe" ? "Une procédure de groupe de vingt pages au plus ; l'analyse des droits étrangers n'est pas comprise." : "Un livrable défini, un tour de commentaires."))), a:"brique-"+b, prixN:TF.briques[b]}); });
   if(r.suivi){ var pp = D.palier(r.suivi.palier), L = PAL[r.suivi.palier];
     P.push({titre:L[0], prix:(pp.aPartirDe?"À partir de ":"")+eur(pp.prix)+" HT par mois pour "+L[1],
@@ -1466,6 +1467,7 @@ function plan(r, f){
 
 /* Explication liée aux réponses, et deux ou trois priorités. */
 function explication(r, f){
+  if(f.sans_ecrit && r.etat==="etabli") return "Identifiez les collaborations en cours sans écrit et vérifiez en priorité leur objet, la rémunération convenue et les justificatifs disponibles.";
   if(r.sansCollab) return r.etat==="projet" ? "Vous n'avez pas encore de collaboration, mais un projet se prépare. Aucune pratique n'est à évaluer : le résultat porte sur ce projet." : "Vous n'avez ni collaboration ni projet. Aucun résultat défavorable ne peut en être tiré.";
   var s = [];
   if(f.inconnues) s.push(f.inconnues+(f.inconnues>1?" réponses":" réponse")+" « je ne sais pas »");
@@ -1484,6 +1486,9 @@ var LOGO = "";
 var RESULT = null;
 function report(){
   var a = actives(), r = D.orienter(a), f = D.drapeaux(a), keys = D.points(a), V = VERDICT[r.profil], P = plan(r, f), pr = priorites(keys), ind = D.indicateurs(a);
+  if(f.sans_ecrit && r.etat==="etabli" && !r.urgent && (r.profil==="appui" || r.profil==="etabli")){
+    V = ["Des collaborations restent à formaliser","Vous indiquez travailler sans convention écrite. Ce point appelle une vérification prioritaire, même si les autres pratiques sont structurées."];
+  }
   RESULT = {r:r, keys:keys, P:P, V:V, ind:ind};
   var today = new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
   var html = '<div class="report-head"><p class="label">Votre résultat</p><h3>'+esc(V[0])+'</h3><p class="price">'+esc(V[1])+'</p>'+

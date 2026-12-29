@@ -158,6 +158,7 @@ h1,h2,h3,h4{margin:0;font-weight:300;line-height:1.1;letter-spacing:-0.01em;text
 /* rapport */
 .report-head{background:var(--black);color:var(--on-dark);padding:clamp(24px,4vw,44px)}
 .report-head .label{color:var(--on-dark-mute)}
+@media screen{.report-head .compl{color:var(--on-dark-2)}}
 .report-head h3{font-size:clamp(32px,4.4vw,56px);color:#fff}
 .report-head .price{font-size:clamp(17px,1.5vw,20px);margin-top:16px;color:var(--on-dark-2)}
 .report-head .price small{display:block;color:var(--on-dark-mute);font-size:14px;margin-top:4px}
@@ -1446,7 +1447,7 @@ function plan(r, f){
   if(r.structuration) P.push({titre:r.structuration==="complete"?"The base: in-depth":"The base: essential", prix:"From "+eur(TF.structuration[r.structuration])+" excl. VAT in total, diagnostic included",
     pourquoi: r.sansCollab ? "You want tools ready before your first collaborations." : (r.etat==="a_consolider" ? "Several practices need strengthening: shared tools let your teams qualify, formalise and retrieve each collaboration." : "You want to build or update your tools."),
     hyp:(r.structuration==="complete" ? "Chosen for the number or variety of your collaborations, or to train your teams: three templates, approval procedure, responsibility matrix, training. " : "Qualification sheet, two agreement templates, tracking table. ")+"If you already have a usable diagnostic, it is reviewed first and the price adjusted.", a:r.structuration==="complete"?"offre-complete":"offre-essentielle", prixN:TF.structuration[r.structuration]});
-  r.briques.forEach(function(b){ P.push({titre:BRQ[b][0], prix:eur(TF.briques[b])+" excl. VAT", pourquoi:BRQ[b][1],
+  r.briques.forEach(function(b){ P.push({titre:BRQ[b][0], prix:eur(TF.briques[b])+" excl. VAT", pourquoi:b==="controle" && f.sans_ecrit ? "Reviewing a sample of files will help identify undocumented commitments and decide what to do next." : BRQ[b][1],
     hyp: b==="intermediaires" ? "The procedure and standard clauses; checks on each third party remain quoted." : (b==="alerte" ? "Setting it up; operating the procedure and internal investigations are separate. Data side: Diapason." : (b==="formation" ? "Half a day, up to about twelve participants, materials included." : (b==="groupe" ? "One group procedure of up to twenty pages; analysis of foreign laws is not included." : "A defined deliverable, one round of comments."))), a:"brique-"+b, prixN:TF.briques[b]}); });
   if(r.suivi){ var pp = D.palier(r.suivi.palier), L = PAL[r.suivi.palier];
     P.push({titre:L[0], prix:(pp.aPartirDe?"From ":"")+eur(pp.prix)+" excl. VAT per month for "+L[1],
@@ -1462,6 +1463,7 @@ function plan(r, f){
 }
 
 function explication(r, f){
+  if(f.sans_ecrit && r.etat==="etabli") return "Identify ongoing collaborations without written agreements and check their purpose, agreed fees and supporting records first.";
   if(r.sansCollab) return r.etat==="projet" ? "You have no collaboration yet, but a project is being prepared. No practice is assessed: the result concerns this project." : "You have neither a collaboration nor a project. No unfavourable result can be drawn from that.";
   var s = [];
   if(f.inconnues) s.push(f.inconnues+(f.inconnues>1?" \"I don't know\" answers":" \"I don't know\" answer"));
@@ -1480,6 +1482,9 @@ var LOGO = "";
 var RESULT = null;
 function report(){
   var a = actives(), r = D.orienter(a), f = D.drapeaux(a), keys = D.points(a), V = VERDICT[r.profil], P = plan(r, f), pr = priorites(keys), ind = D.indicateurs(a);
+  if(f.sans_ecrit && r.etat==="etabli" && !r.urgent && (r.profil==="appui" || r.profil==="etabli")){
+    V = ["Some collaborations need written agreements","You report working without written agreements. This needs priority review even if other practices are well organised."];
+  }
   RESULT = {r:r, keys:keys, P:P, V:V, ind:ind};
   var today = new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
   var html = '<div class="report-head"><p class="label">Your result</p><h3>'+esc(V[0])+'</h3><p class="price">'+esc(V[1])+'</p>'+
